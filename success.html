@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thanks</title><style>html,body{height:100%}body{font-family:Inter,system-ui;display:grid;place-items:center;min-height:100vh;color:#0f172a;position:relative;margin:0}
+canvas{position:absolute;inset:0}
+.card{position:relative;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.1);z-index:10}
+a{color:#6366F1}
+</style></head><body>
+<canvas id="confetti"></canvas>
+<div class="card">
+  <h1>Thanks!</h1>
+  <p>Your submission was received. We will reply shortly.</p>
+  <p><a href="/">← Back to Home</a></p>
+</div>
+<script>
+const c = document.getElementById('confetti'), x = c.getContext('2d')
+let W,H,parts=[]
+function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight}
+function make(n=120){parts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*-H,vx:(Math.random()-.5)*2,vy:Math.random()*3+2,r:Math.random()*6+3,clr:`hsl(${Math.random()*360},90%,60%)`,spin:Math.random()*6}))}
+function draw(){x.clearRect(0,0,W,H);for(const p of parts){x.save();x.translate(p.x,p.y);x.rotate(p.spin);x.fillStyle=p.clr;x.beginPath();x.moveTo(0,-p.r);x.lineTo(p.r,p.r);x.lineTo(-p.r,p.r);x.closePath();x.fill();x.restore();p.x+=p.vx;p.y+=p.vy;p.spin+=.05;if(p.y>H+20)p.y=-10}requestAnimationFrame(draw)}
+resize();make();draw();window.addEventListener('resize',()=>{resize();make()})
+</script>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "Waheed Research Hub",
+  "short_name": "WRH",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#6366F1",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
